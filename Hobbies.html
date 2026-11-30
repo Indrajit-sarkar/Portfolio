@@ -349,11 +349,11 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
                     </button>
                     <div class="car-nav">
-                        <span class="car-name" id="carName">Mercedes-AMG G63</span>
+                        <span class="car-name" id="carName">Range Rover SV Ultra LWB V8</span>
                         <div class="car-dots" id="carDots" role="tablist" aria-label="Select car">
-                            <button class="is-active" data-idx="0" aria-label="Mercedes-AMG G63"></button>
+                            <button class="is-active" data-idx="0" aria-label="Range Rover SV Ultra LWB V8"></button>
                             <button data-idx="1" aria-label="Bentley Flying Spur Mulliner"></button>
-                            <button data-idx="2" aria-label="Audi R8 V10 Plus"></button>
+                            <button data-idx="2" aria-label="Aston Martin Vanquish Volante"></button>
                             <button data-idx="3" aria-label="Suzuki Hayabusa"></button>
                         </div>
                     </div>
@@ -435,14 +435,24 @@
                 </div>
                 <div class="hobby-media game-preview-container" id="planeSpotContainer">
                     <video id="planeVid1" class="game-loop-video"
-                        src="assets/opt/plane-clip-qatar.mp4"
-                        muted playsinline preload="auto"
-                        aria-label="Plane spotting footage 1 (Qatar Airways take-off)"></video>
+                        src="assets/opt/plane-clip-1.mp4"
+                        muted playsinline preload="none"
+                        aria-label="Plane spotting footage 1 (Starlux A350 near the American Airlines hangar)"></video>
                     <video id="planeVid2" class="game-loop-video"
-                        src="assets/opt/plane-clip-emirates.mp4"
+                        src="assets/opt/plane-clip-2.mp4"
                         muted playsinline preload="none"
                         style="display:none;"
-                        aria-label="Plane spotting footage 2 (Emirates take-off)"></video>
+                        aria-label="Plane spotting footage 2 (Swiss A350 on the runway)"></video>
+                    <video id="planeVid3" class="game-loop-video"
+                        src="assets/opt/plane-clip-3.mp4"
+                        muted playsinline preload="none"
+                        style="display:none;"
+                        aria-label="Plane spotting footage 3 (A350 climbing over the sea)"></video>
+                    <video id="planeVid4" class="game-loop-video"
+                        src="assets/opt/plane-clip-4.mp4"
+                        muted playsinline preload="none"
+                        style="display:none;"
+                        aria-label="Plane spotting footage 4 (Starlux A350 at the gate)"></video>
                     <a href="https://www.flightradar24.com" target="_blank" rel="noopener"
                        class="game-play-btn" id="flightradarBtn" aria-label="Open FlightRadar24">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -487,7 +497,7 @@
     <script>
     // Plane Spotting: alternate between two videos in a loop
     (function() {
-        var vids = [1, 2].map(function(i){ return document.getElementById('planeVid' + i); })
+        var vids = [1, 2, 3, 4].map(function(i){ return document.getElementById('planeVid' + i); })
                          .filter(Boolean);
         if (!vids.length) return;
         // Plane clips play one after another in a loop. The order is reshuffled
@@ -1077,7 +1087,7 @@
         });
     </script>
 
-    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Bentley Flying Spur Mulliner, Audi R8 V10 Plus, Suzuki Hayabusa) ---------- -->
+    <!-- ---------- Self-hosted 3D vehicle carousel (Range Rover SV Ultra LWB V8, Bentley Flying Spur Mulliner, Aston Martin Vanquish Volante, Suzuki Hayabusa) ---------- -->
     <script type="importmap">
     {
         "imports": {
@@ -1098,12 +1108,12 @@
 
         // Each car: efficient binary for http(s); base64 data-URI fallback for file://
         const CARS = [
-            { name: 'Mercedes-AMG G63', bin: 'assets/models/mercedes-amg-g63.glb',
-              dataFile: 'assets/models/mercedes-amg-g63-data.js', glob: '__G63_GLB__' },
+            { name: 'Range Rover SV Ultra LWB V8', bin: 'assets/models/range-rover-sv-ultra.glb',
+              dataFile: 'assets/models/range-rover-sv-ultra-data.js', glob: '__RRSVULTRA_GLB__' },
             { name: 'Bentley Flying Spur Mulliner', bin: 'assets/models/bentley-continental-gt-speed-v4.glb',
               dataFile: 'assets/models/bentley-continental-gt-speed-v4-data.js', glob: '__BENTLEYGTS4_GLB__' },
-            { name: 'Audi R8 V10 Plus', bin: 'assets/models/audi-r8-v10-plus.glb',
-              dataFile: 'assets/models/audi-r8-v10-plus-data.js', glob: '__AUDIR8_GLB__' },
+            { name: 'Aston Martin Vanquish Volante', bin: 'assets/models/aston-martin-vanquish-volante.glb',
+              dataFile: 'assets/models/aston-martin-vanquish-volante-data.js', glob: '__VANQUISH_GLB__' },
             { name: 'Suzuki Hayabusa', bin: 'assets/models/suzuki-hayabusa-v2.glb',
               dataFile: 'assets/models/suzuki-hayabusa-v2-data.js', glob: '__HAYABUSA2_GLB__', size: 0.55 },
         ];
