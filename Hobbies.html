@@ -435,24 +435,19 @@
                 </div>
                 <div class="hobby-media game-preview-container" id="planeSpotContainer">
                     <video id="planeVid1" class="game-loop-video"
-                        src="assets/opt/plane-clip-1.mp4"
+                        src="assets/opt/plane-a380-1.mp4"
                         muted playsinline preload="none"
-                        aria-label="Plane spotting footage 1 (Starlux A350 near the American Airlines hangar)"></video>
+                        aria-label="Plane spotting footage 1 (Singapore Airlines A380 landing)"></video>
                     <video id="planeVid2" class="game-loop-video"
-                        src="assets/opt/plane-clip-2.mp4"
+                        src="assets/opt/plane-a380-2.mp4"
                         muted playsinline preload="none"
                         style="display:none;"
-                        aria-label="Plane spotting footage 2 (Swiss A350 on the runway)"></video>
+                        aria-label="Plane spotting footage 2 (Emirates A380 over rooftops)"></video>
                     <video id="planeVid3" class="game-loop-video"
-                        src="assets/opt/plane-clip-3.mp4"
+                        src="assets/opt/plane-a380-3.mp4"
                         muted playsinline preload="none"
                         style="display:none;"
-                        aria-label="Plane spotting footage 3 (A350 climbing over the sea)"></video>
-                    <video id="planeVid4" class="game-loop-video"
-                        src="assets/opt/plane-clip-4.mp4"
-                        muted playsinline preload="none"
-                        style="display:none;"
-                        aria-label="Plane spotting footage 4 (Starlux A350 at the gate)"></video>
+                        aria-label="Plane spotting footage 3 (A380 head-on, taxiing)"></video>
                     <a href="https://www.flightradar24.com" target="_blank" rel="noopener"
                        class="game-play-btn" id="flightradarBtn" aria-label="Open FlightRadar24">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -497,7 +492,7 @@
     <script>
     // Plane Spotting: alternate between two videos in a loop
     (function() {
-        var vids = [1, 2, 3, 4].map(function(i){ return document.getElementById('planeVid' + i); })
+        var vids = [1, 2, 3].map(function(i){ return document.getElementById('planeVid' + i); })
                          .filter(Boolean);
         if (!vids.length) return;
         // Plane clips play one after another in a loop. The order is reshuffled
