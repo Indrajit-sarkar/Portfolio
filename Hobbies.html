@@ -435,9 +435,14 @@
                 </div>
                 <div class="hobby-media game-preview-container" id="planeSpotContainer">
                     <video id="planeVid1" class="game-loop-video"
-                        src="assets/opt/plane-global-7500.mp4"
-                        muted playsinline loop preload="none"
-                        aria-label="Plane spotting footage (Bombardier Global 7500)"></video>
+                        src="assets/opt/plane-777-qatar.mp4"
+                        muted playsinline preload="none"
+                        aria-label="Plane spotting footage 1 (Qatar Airways Boeing 777 take-off)"></video>
+                    <video id="planeVid2" class="game-loop-video"
+                        src="assets/opt/plane-777-emirates.mp4"
+                        muted playsinline preload="none"
+                        style="display:none;"
+                        aria-label="Plane spotting footage 2 (Emirates Boeing 777-300ER)"></video>
                     <a href="https://www.flightradar24.com" target="_blank" rel="noopener"
                        class="game-play-btn" id="flightradarBtn" aria-label="Open FlightRadar24">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -480,12 +485,41 @@
     </main>
 
     <script>
-    // Plane Spotting: single looping clip (Bombardier Global 7500)
+    // Plane Spotting: alternate between two videos in a loop
     (function() {
-        var v = document.getElementById('planeVid1');
-        if (!v) return;
-        v.preload = 'auto';
-        var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+        var vids = [1, 2].map(function(i){ return document.getElementById('planeVid' + i); })
+                         .filter(Boolean);
+        if (!vids.length) return;
+        // Plane clips play one after another in a loop. Each page load starts on the
+        // clip after the one the previous load started on, so a refresh always shows
+        // the other video first. Falls back to a random start if storage is blocked.
+        var KEY = 'planeStartIdx', n = vids.length, startIdx;
+        try {
+            var last = parseInt(window.localStorage.getItem(KEY), 10);
+            startIdx = isNaN(last) ? Math.floor(Math.random() * n) : (last + 1) % n;
+            window.localStorage.setItem(KEY, String(startIdx));
+        } catch (e) { startIdx = Math.floor(Math.random() * n); }
+        var order = vids.slice(startIdx).concat(vids.slice(0, startIdx));
+        var cur = 0;
+        function preloadNext() {
+            var nxt = order[(cur + 1) % order.length];
+            if (nxt.preload !== 'auto') { nxt.preload = 'auto'; try { nxt.load(); } catch (e) {} }
+        }
+        function show(i) {
+            order.forEach(function(v, j){
+                if (j !== i) { try { v.pause(); } catch (e) {} v.style.display = 'none'; }
+            });
+            var v = order[i];
+            if (v.preload !== 'auto') v.preload = 'auto';
+            v.style.display = '';
+            try { v.currentTime = 0; } catch (e) {}
+            var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+            preloadNext();
+        }
+        order.forEach(function(v, j){
+            v.addEventListener('ended', function(){ cur = (j + 1) % order.length; show(cur); });
+        });
+        show(cur);
     })();
     (function() {
         var y1 = document.getElementById('yachtVid1');
