@@ -99,6 +99,17 @@
             z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
             pointer-events: none;
         }
+        .car-loading {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 3; pointer-events: none;
+            font-family: var(--font-d); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+            color: rgba(245, 245, 247, 0.75);
+            padding: 0.5rem 0.9rem; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        .car-loading[hidden] { display: none; }
+        [data-theme="light"] .car-loading { color: rgba(20, 20, 25, 0.7); background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.1); }
         .car-name {
             font-family: var(--font-d); font-weight: 700;
             font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
@@ -348,6 +359,7 @@
                     <button class="car-arrow next" id="carNext" aria-label="Next car">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
                     </button>
+                    <div class="car-loading" id="carLoading" role="status" aria-live="polite" hidden></div>
                     <div class="car-nav">
                         <span class="car-name" id="carName">Range Rover SV Ultra LWB V8</span>
                         <div class="car-dots" id="carDots" role="tablist" aria-label="Select car">
@@ -1046,6 +1058,7 @@
         const hint = document.getElementById('dragHint');
         const carName = document.getElementById('carName');
         const carDots = document.getElementById('carDots');
+        const carLoading = document.getElementById('carLoading');
         const selectCue = document.getElementById('carSelectCue');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let started = false;
@@ -1060,8 +1073,8 @@
               dataFile: 'assets/models/audi-r8-data.js', glob: '__AUDIR8_GLB__' },
             { name: 'Suzuki Hayabusa', bin: 'assets/models/suzuki-hayabusa-v2.glb',
               dataFile: 'assets/models/suzuki-hayabusa-v2-data.js', glob: '__HAYABUSA2_GLB__', size: 0.55 },
-            { name: 'Honda CBR1000RR-R Fireblade SP', bin: 'assets/models/honda-cbr1000rr-r.glb',
-              dataFile: 'assets/models/honda-cbr1000rr-r-data.js', glob: '__HONDACBR_GLB__', size: 0.55 },
+            { name: 'Honda CBR1000RR-R Fireblade SP', bin: 'assets/models/honda-cbr1000rr-r-v2.glb',
+              dataFile: 'assets/models/honda-cbr1000rr-r-v2-data.js', glob: '__HONDACBR2_GLB__', size: 0.55 },
         ];
 
         const io = new IntersectionObserver((entries) => {
@@ -1144,6 +1157,25 @@
                 wheels = [];
             }
 
+            function setLoading(msg) {
+                if (!carLoading) return;
+                if (msg) { carLoading.textContent = msg; carLoading.hidden = false; }
+                else { carLoading.hidden = true; carLoading.textContent = ''; }
+            }
+            // Warm the browser cache for the cars either side, once the current one is in,
+            // so switching feels instant on slow connections. Skipped under file:// (data.js path).
+            const prefetched = new Set();
+            function prefetchNeighbours(idx) {
+                if (location.protocol === 'file:') return;
+                const run = () => [1, -1].forEach((d) => {
+                    const c = CARS[(idx + d + CARS.length) % CARS.length];
+                    if (!c || prefetched.has(c.bin)) return;
+                    prefetched.add(c.bin);
+                    fetch(c.bin, { priority: 'low' }).catch(() => prefetched.delete(c.bin));
+                });
+                (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(run);
+            }
+
             async function loadCar(idx) {
                 idx = (idx + CARS.length) % CARS.length;
                 currentIdx = idx;
@@ -1152,10 +1184,19 @@
                 if (carName) carName.textContent = carDef.name;
                 if (carDots) [...carDots.children].forEach((b, i) => b.classList.toggle('is-active', i === idx));
                 const token = ++loadToken;
-                const url = await resolveModelURL(carDef);
+                // Clear the previous vehicle straight away so a slow download never shows
+                // the old car under the new name, and show progress until the new one is in.
+                disposeCurrent();
+                setLoading('Loading…');
+                let url;
+                try { url = await resolveModelURL(carDef); }
+                catch (e) { if (token === loadToken) setLoading('Couldn’t load this model — tap the dot to retry'); return; }
+                if (token !== loadToken) return;
                 loader.load(url, (gltf) => {
                     if (token !== loadToken) return; // a newer switch superseded this load
                     disposeCurrent();
+                    setLoading(null);
+                    prefetchNeighbours(idx);
                     const model = gltf.scene;
                     // precise=true measures actual vertices, not each mesh's bounding box.
                     // Some models (e.g. the Ghost's speedo needle) have a bbox far bigger than
@@ -1183,7 +1224,14 @@
                         const d = Math.max(s.x, s.y, s.z);
                         if (c.length() < d * 0.15 && Math.abs(s.y - s.z) < d * 0.25) wheels.push(o);
                     });
-                }, undefined, () => { if (token === loadToken) stage.classList.add('no-webgl'); });
+                }, (xhr) => {
+                    if (token !== loadToken || !xhr || !xhr.total) return;
+                    setLoading('Loading ' + Math.min(99, Math.round(xhr.loaded / xhr.total * 100)) + '%');
+                }, (err) => {
+                    if (token !== loadToken) return;
+                    console.error('Model failed to load:', carDef.name, err);
+                    setLoading('Couldn’t load this model — tap the dot to retry');
+                });
             }
             loadCar(0);
 
