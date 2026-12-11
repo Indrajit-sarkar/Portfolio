@@ -686,7 +686,7 @@
     'h-garage':     { act: 'drive', lines: ['Vroom vroom! 🏎️', 'Fasten your seatbelts 🏎️💨'] },
     'h-lens':       { act: 'photo', still: true, lines: ['Say cheese! 📸', 'Hold still, this is a good angle 📸'] },
     'h-arcade':     { act: 'game', still: true, lines: ['Just one more level 🎮', 'Boss fight! Do not disturb 🎮'] },
-    'h-runway':     { act: 'spot', still: true, lines: ['Is that a Global 7500?! ✈️', 'Plane spotted! ✈️'] },
+    'h-runway':     { act: 'spot', still: true, lines: ['Is that a Gulfstream?! ✈️', 'Plane spotted! ✈️'] },
     'h-marina':     { hat: 'captain', act: 'salute', lines: ['Aye aye, captain! ⚓', 'Permission to come aboard? 🛥️'] },
     music:          { hat: 'phones', act: 'music', lines: ["This one's a banger 🎧", 'Turn it up! 🎶'] }
   };
