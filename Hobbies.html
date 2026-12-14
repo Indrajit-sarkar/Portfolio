@@ -361,12 +361,14 @@
                     </button>
                     <div class="car-loading" id="carLoading" role="status" aria-live="polite" hidden></div>
                     <div class="car-nav">
-                        <span class="car-name" id="carName">Range Rover SV Ultra LWB</span>
+                        <span class="car-name" id="carName">Toyota Vellfire</span>
                         <div class="car-dots" id="carDots" role="tablist" aria-label="Select car">
-                            <button class="is-active" data-idx="0" aria-label="Range Rover SV Ultra LWB"></button>
-                            <button data-idx="1" aria-label="Bentley Flying Spur Mulliner"></button>
-                            <button data-idx="2" aria-label="Mercedes AMG GT63 Pro"></button>
-                            <button data-idx="3" aria-label="Suzuki Hayabusa"></button>
+                            <button class="is-active" data-idx="0" aria-label="Toyota Vellfire"></button>
+                            <button data-idx="1" aria-label="Toyota Land Cruiser LC300"></button>
+                            <button data-idx="2" aria-label="Lexus LS 500h"></button>
+                            <button data-idx="3" aria-label="Lexus LFA"></button>
+                            <button data-idx="4" aria-label="Suzuki Hayabusa"></button>
+                            <button data-idx="5" aria-label="Honda CBR1000RR-R Fireblade SP"></button>
                         </div>
                     </div>
                 </div>
@@ -1044,7 +1046,7 @@
         });
     </script>
 
-    <!-- ---------- Self-hosted 3D vehicle carousel (Range Rover SV Ultra LWB, Bentley Flying Spur Mulliner, Mercedes AMG GT63 Pro, Suzuki Hayabusa) ---------- -->
+    <!-- ---------- Self-hosted 3D vehicle carousel (Toyota Vellfire, Toyota Land Cruiser LC300, Lexus LS 500h, Lexus LFA, Suzuki Hayabusa, Honda CBR1000RR-R Fireblade SP) ---------- -->
     <script type="importmap">
     {
         "imports": {
@@ -1066,14 +1068,18 @@
 
         // Each car: efficient binary for http(s); base64 data-URI fallback for file://
         const CARS = [
-            { name: 'Range Rover SV Ultra LWB', bin: 'assets/models/range-rover-sv-ultra.glb',
-              dataFile: 'assets/models/range-rover-sv-ultra-data.js', glob: '__RRSVULTRA_GLB__' },
-            { name: 'Bentley Flying Spur Mulliner', bin: 'assets/models/bentley-flying-spur-v2.glb',
-              dataFile: 'assets/models/bentley-flying-spur-v2-data.js', glob: '__BENTLEYFS2_GLB__' },
-            { name: 'Mercedes AMG GT63 Pro', bin: 'assets/models/mercedes-amg-gt63-pro.glb',
-              dataFile: 'assets/models/mercedes-amg-gt63-pro-data.js', glob: '__AMGGT63_GLB__' },
+            { name: 'Toyota Vellfire', bin: 'assets/models/toyota-vellfire-v4.glb',
+              dataFile: 'assets/models/toyota-vellfire-v4-data.js', glob: '__VELLFIRE4_GLB__' },
+            { name: 'Toyota Land Cruiser LC300', bin: 'assets/models/toyota-land-cruiser-lc300-v2.glb',
+              dataFile: 'assets/models/toyota-land-cruiser-lc300-v2-data.js', glob: '__LC300V2_GLB__' },
+            { name: 'Lexus LS 500h', bin: 'assets/models/lexus-ls500h-v3.glb',
+              dataFile: 'assets/models/lexus-ls500h-v3-data.js', glob: '__LEXUSLS3_GLB__' },
+            { name: 'Lexus LFA', bin: 'assets/models/lexus-lfa.glb',
+              dataFile: 'assets/models/lexus-lfa-data.js', glob: '__LEXUSLFA_GLB__' },
             { name: 'Suzuki Hayabusa', bin: 'assets/models/suzuki-hayabusa-v2.glb',
               dataFile: 'assets/models/suzuki-hayabusa-v2-data.js', glob: '__HAYABUSA2_GLB__', size: 0.55 },
+            { name: 'Honda CBR1000RR-R Fireblade SP', bin: 'assets/models/honda-cbr1000rr-r-sp.glb',
+              dataFile: 'assets/models/honda-cbr1000rr-r-sp-data.js', glob: '__HONDASP_GLB__', size: 0.55 },
         ];
 
         const io = new IntersectionObserver((entries) => {
