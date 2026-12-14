@@ -450,10 +450,10 @@
                 <div class="hobby-media game-preview-container" id="planeSpotContainer">
                     <video id="planeVid1" class="game-loop-video"
                         style="object-fit: contain; background: #000;"
-                        src="assets/opt/plane-gulfstream.mp4"
-                        poster="assets/opt/plane-gulfstream-poster.jpg"
+                        src="assets/opt/plane-emirates-777-v2.mp4"
+                        poster="assets/opt/plane-emirates-777-v2-poster.jpg"
                         muted playsinline loop preload="none"
-                        aria-label="Plane spotting footage (Gulfstream next-gen fleet)"></video>
+                        aria-label="Plane spotting footage (Emirates Boeing 777 take-off, Melbourne Airport)"></video>
                     <a href="https://www.flightradar24.com" target="_blank" rel="noopener"
                        class="game-play-btn" id="flightradarBtn" aria-label="Open FlightRadar24">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -483,17 +483,17 @@
                 </div>
                 <div class="hobby-media" style="aspect-ratio: auto; overflow: hidden; background: #000;">
                     <video id="yachtVid1" style="width: 100%; height: 100%; object-fit: contain;"
-                        src="assets/opt/superyacht-iconic-whisper.mp4"
-                        poster="assets/opt/superyacht-iconic-whisper-poster.jpg"
+                        src="assets/opt/superyacht-kismet-v2.mp4"
+                        poster="assets/opt/superyacht-kismet-poster.jpg"
                         muted playsinline loop preload="metadata"
-                        aria-label="Superyacht footage (95m Lürssen Iconic Whisper, formerly Kismet)"></video>
+                        aria-label="Superyacht footage (122m Lürssen Kismet, 2024)"></video>
                 </div>
             </section>
         </div>
     </main>
 
     <script>
-    // Plane Spotting: single looping clip (Gulfstream next-gen fleet)
+    // Plane Spotting: single looping clip (Emirates Boeing 777, Melbourne)
     (function() {
         var v = document.getElementById('planeVid1');
         if (!v) return;
@@ -501,7 +501,7 @@
         var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
     })();
     (function() {
-        // Superyacht: single looping clip (Lürssen Iconic Whisper, formerly Kismet). Streams progressively
+        // Superyacht: single looping clip (122m Lürssen Kismet, 2024). Streams progressively
         // (faststart), with a poster frame shown until playback begins.
         var y = document.getElementById('yachtVid1');
         if (!y) return;
