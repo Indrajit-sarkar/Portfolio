@@ -361,14 +361,14 @@
                     </button>
                     <div class="car-loading" id="carLoading" role="status" aria-live="polite" hidden></div>
                     <div class="car-nav">
-                        <span class="car-name" id="carName">Toyota Vellfire</span>
+                        <span class="car-name" id="carName">Ferrari 488 GTB</span>
                         <div class="car-dots" id="carDots" role="tablist" aria-label="Select car">
-                            <button class="is-active" data-idx="0" aria-label="Toyota Vellfire"></button>
-                            <button data-idx="1" aria-label="Toyota Land Cruiser LC300"></button>
-                            <button data-idx="2" aria-label="Toyota Supra"></button>
-                            <button data-idx="3" aria-label="Toyota Camry"></button>
+                            <button class="is-active" data-idx="0" aria-label="Ferrari 488 GTB"></button>
+                            <button data-idx="1" aria-label="Range Rover SV Ultra LWB"></button>
+                            <button data-idx="2" aria-label="Rolls-Royce Ghost"></button>
+                            <button data-idx="3" aria-label="Bentley Continental GT Speed"></button>
                             <button data-idx="4" aria-label="Suzuki Hayabusa"></button>
-                            <button data-idx="5" aria-label="Honda CBR1000RR-R Fireblade SP"></button>
+                            <button data-idx="5" aria-label="Ducati V4 R"></button>
                         </div>
                     </div>
                 </div>
@@ -1046,7 +1046,7 @@
         });
     </script>
 
-    <!-- ---------- Self-hosted 3D vehicle carousel (Toyota Vellfire, Toyota Land Cruiser LC300, Toyota Supra, Toyota Camry, Suzuki Hayabusa, Honda CBR1000RR-R Fireblade SP) ---------- -->
+    <!-- ---------- Self-hosted 3D vehicle carousel (Ferrari 488 GTB, Range Rover SV Ultra LWB, Rolls-Royce Ghost, Bentley Continental GT Speed, Suzuki Hayabusa, Ducati V4 R) ---------- -->
     <script type="importmap">
     {
         "imports": {
@@ -1068,18 +1068,18 @@
 
         // Each car: efficient binary for http(s); base64 data-URI fallback for file://
         const CARS = [
-            { name: 'Toyota Vellfire', bin: 'assets/models/toyota-vellfire-v4.glb',
-              dataFile: 'assets/models/toyota-vellfire-v4-data.js', glob: '__VELLFIRE4_GLB__' },
-            { name: 'Toyota Land Cruiser LC300', bin: 'assets/models/toyota-land-cruiser-lc300-v2.glb',
-              dataFile: 'assets/models/toyota-land-cruiser-lc300-v2-data.js', glob: '__LC300V2_GLB__' },
-            { name: 'Toyota Supra', bin: 'assets/models/toyota-supra.glb',
-              dataFile: 'assets/models/toyota-supra-data.js', glob: '__TOYOTASUPRA_GLB__' },
-            { name: 'Toyota Camry', bin: 'assets/models/toyota-camry.glb',
-              dataFile: 'assets/models/toyota-camry-data.js', glob: '__TOYOTACAMRY_GLB__' },
+            { name: 'Ferrari 488 GTB', bin: 'assets/models/ferrari-488-gtb-v2.glb',
+              dataFile: 'assets/models/ferrari-488-gtb-v2-data.js', glob: '__FERRARI488V2_GLB__' },
+            { name: 'Range Rover SV Ultra LWB', bin: 'assets/models/range-rover-2022.glb',
+              dataFile: 'assets/models/range-rover-2022-data.js', glob: '__RANGEROVER2022_GLB__' },
+            { name: 'Rolls-Royce Ghost', bin: 'assets/models/rolls-royce-ghost-v2.glb',
+              dataFile: 'assets/models/rolls-royce-ghost-v2-data.js', glob: '__ROLLSGHOSTV2_GLB__' },
+            { name: 'Bentley Continental GT Speed', bin: 'assets/models/bentley-continental-gt-speed-v5.glb',
+              dataFile: 'assets/models/bentley-continental-gt-speed-v5-data.js', glob: '__BENTLEYGTS5_GLB__' },
             { name: 'Suzuki Hayabusa', bin: 'assets/models/suzuki-hayabusa-v2.glb',
               dataFile: 'assets/models/suzuki-hayabusa-v2-data.js', glob: '__HAYABUSA2_GLB__', size: 0.55 },
-            { name: 'Honda CBR1000RR-R Fireblade SP', bin: 'assets/models/honda-cbr1000rr-r-sp.glb',
-              dataFile: 'assets/models/honda-cbr1000rr-r-sp-data.js', glob: '__HONDASP_GLB__', size: 0.55 },
+            { name: 'Ducati V4 R', bin: 'assets/models/ducati-v4r.glb',
+              dataFile: 'assets/models/ducati-v4r-data.js', glob: '__DUCATIV4R_GLB__', size: 0.55 },
         ];
 
         const io = new IntersectionObserver((entries) => {
