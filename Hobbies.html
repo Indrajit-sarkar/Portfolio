@@ -361,13 +361,14 @@
                     </button>
                     <div class="car-loading" id="carLoading" role="status" aria-live="polite" hidden></div>
                     <div class="car-nav">
-                        <span class="car-name" id="carName">Mercedes-Benz S-Class</span>
+                        <span class="car-name" id="carName">Bentley Continental GT Speed</span>
                         <div class="car-dots" id="carDots" role="tablist" aria-label="Select car">
                             <button data-idx="0" aria-label="Mercedes-AMG G63"></button>
-                            <button class="is-active" data-idx="1" aria-label="Mercedes-Benz S-Class"></button>
-                            <button data-idx="2" aria-label="Mercedes-AMG GT R"></button>
-                            <button data-idx="3" aria-label="BMW S1000RR"></button>
-                            <button data-idx="4" aria-label="BMW K1600 GTL"></button>
+                            <button data-idx="1" aria-label="Lamborghini Huracán EVO"></button>
+                            <button class="is-active" data-idx="2" aria-label="Bentley Continental GT Speed"></button>
+                            <button data-idx="3" aria-label="Rolls-Royce Ghost"></button>
+                            <button data-idx="4" aria-label="BMW S1000RR"></button>
+                            <button data-idx="5" aria-label="Ducati Panigale V4"></button>
                         </div>
                     </div>
                 </div>
@@ -1045,7 +1046,7 @@
         });
     </script>
 
-    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Mercedes-Benz S-Class, Mercedes-AMG GT R, BMW S1000RR, BMW K1600 GTL) ---------- -->
+    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Lamborghini Huracán EVO, Bentley Continental GT Speed, Rolls-Royce Ghost, BMW S1000RR, Ducati Panigale V4) ---------- -->
     <script type="importmap">
     {
         "imports": {
@@ -1069,14 +1070,16 @@
         const CARS = [
             { name: 'Mercedes-AMG G63', bin: 'assets/models/mercedes-amg-g63-v2.glb',
               dataFile: 'assets/models/mercedes-amg-g63-v2-data.js', glob: '__AMGG63V2_GLB__' },
-            { name: 'Mercedes-Benz S-Class', bin: 'assets/models/mercedes-s-class-s400.glb',
-              dataFile: 'assets/models/mercedes-s-class-s400-data.js', glob: '__SCLASS400_GLB__' },
-            { name: 'Mercedes-AMG GT R', bin: 'assets/models/mercedes-amg-gtr.glb',
-              dataFile: 'assets/models/mercedes-amg-gtr-data.js', glob: '__AMGGTR_GLB__' },
+            { name: 'Lamborghini Huracán EVO', bin: 'assets/models/lamborghini-huracan-evo.glb',
+              dataFile: 'assets/models/lamborghini-huracan-evo-data.js', glob: '__HURACANEVO_GLB__' },
+            { name: 'Bentley Continental GT Speed', bin: 'assets/models/bentley-continental-gt-2022.glb',
+              dataFile: 'assets/models/bentley-continental-gt-2022-data.js', glob: '__BENTLEYGT2022_GLB__' },
+            { name: 'Rolls-Royce Ghost', bin: 'assets/models/rolls-royce-ghost-v4.glb',
+              dataFile: 'assets/models/rolls-royce-ghost-v4-data.js', glob: '__ROLLSGHOSTV4_GLB__' },
             { name: 'BMW S1000RR', bin: 'assets/models/bmw-s1000rr-v2.glb',
               dataFile: 'assets/models/bmw-s1000rr-v2-data.js', glob: '__BMWS1000RRV2_GLB__', size: 0.55 },
-            { name: 'BMW K1600 GTL', bin: 'assets/models/bmw-k1600-gtl.glb',
-              dataFile: 'assets/models/bmw-k1600-gtl-data.js', glob: '__BMWK1600_GLB__', size: 0.55 },
+            { name: 'Ducati Panigale V4', bin: 'assets/models/ducati-panigale-v4-v2.glb',
+              dataFile: 'assets/models/ducati-panigale-v4-v2-data.js', glob: '__DUCATIV4V2_GLB__', size: 0.55 },
         ];
 
         const io = new IntersectionObserver((entries) => {
@@ -1235,7 +1238,7 @@
                     setLoading('Couldn’t load this model — tap the dot to retry');
                 });
             }
-            loadCar(1); // open on the lightest model for the fastest first load
+            loadCar(2); // open on a light, well-behaved car for a fast first load
 
             car.rotation.y = 0.6;
 
