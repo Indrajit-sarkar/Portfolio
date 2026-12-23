@@ -367,6 +367,7 @@
                             <button data-idx="1" aria-label="Lamborghini Huracán EVO"></button>
                             <button class="is-active" data-idx="2" aria-label="Rolls-Royce Ghost"></button>
                             <button data-idx="3" aria-label="Honda CBR1000RR-R Fireblade SP"></button>
+                            <button data-idx="4" aria-label="Suzuki Hayabusa"></button>
                         </div>
                     </div>
                 </div>
@@ -1044,7 +1045,7 @@
         });
     </script>
 
-    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Lamborghini Huracán EVO, Rolls-Royce Ghost, Honda CBR1000RR-R Fireblade SP) ---------- -->
+    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Lamborghini Huracán EVO, Rolls-Royce Ghost, Honda CBR1000RR-R Fireblade SP, Suzuki Hayabusa) ---------- -->
     <script type="importmap">
     {
         "imports": {
@@ -1074,6 +1075,8 @@
               dataFile: 'assets/models/rolls-royce-ghost-v4-data.js', glob: '__ROLLSGHOSTV4_GLB__' },
             { name: 'Honda CBR1000RR-R Fireblade SP', bin: 'assets/models/honda-cbr1000rr-r-hrc.glb',
               dataFile: 'assets/models/honda-cbr1000rr-r-hrc-data.js', glob: '__HONDAHRC_GLB__', size: 0.55 },
+            { name: 'Suzuki Hayabusa', bin: 'assets/models/suzuki-hayabusa-v3.glb',
+              dataFile: 'assets/models/suzuki-hayabusa-v3-data.js', glob: '__HAYABUSA3_GLB__', size: 0.55 },
         ];
 
         const io = new IntersectionObserver((entries) => {
