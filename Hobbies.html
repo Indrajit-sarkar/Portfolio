@@ -451,8 +451,14 @@
                         style="object-fit: contain; background: #000;"
                         src="assets/opt/plane-gulfstream.mp4"
                         poster="assets/opt/plane-gulfstream-poster.jpg"
-                        muted playsinline loop preload="none"
+                        muted playsinline preload="none"
                         aria-label="Plane spotting footage (Gulfstream G700 and next-gen fleet)"></video>
+                    <video id="planeVid2" class="game-loop-video"
+                        style="object-fit: contain; background: #000; display:none;"
+                        src="assets/opt/plane-airbus-h160.mp4"
+                        poster="assets/opt/plane-airbus-h160-poster.jpg"
+                        muted playsinline preload="none"
+                        aria-label="Plane spotting footage 2 (Airbus H160 helicopter)"></video>
                     <a href="https://www.flightradar24.com" target="_blank" rel="noopener"
                        class="game-play-btn" id="flightradarBtn" aria-label="Open FlightRadar24">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -482,25 +488,53 @@
                 </div>
                 <div class="hobby-media" style="aspect-ratio: auto; overflow: hidden; background: #000;">
                     <video id="yachtVid1" style="width: 100%; height: 100%; object-fit: contain;"
-                        src="assets/opt/superyacht-kismet-v2.mp4"
-                        poster="assets/opt/superyacht-kismet-poster.jpg"
+                        src="assets/opt/superyacht-iconic-whisper.mp4"
+                        poster="assets/opt/superyacht-iconic-whisper-poster.jpg"
                         muted playsinline loop preload="metadata"
-                        aria-label="Superyacht footage (122m Lürssen Kismet, 2024)"></video>
+                        aria-label="Superyacht footage (95m Lürssen Iconic Whisper, formerly Kismet)"></video>
                 </div>
             </section>
         </div>
     </main>
 
     <script>
-    // Plane Spotting: single looping clip (Gulfstream G700 and next-gen fleet)
+    // Plane Spotting: Gulfstream G700 and Airbus H160 play one after another in a loop
     (function() {
-        var v = document.getElementById('planeVid1');
-        if (!v) return;
-        v.preload = 'auto';
-        var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+        var vids = [1, 2].map(function(i){ return document.getElementById('planeVid' + i); })
+                         .filter(Boolean);
+        if (!vids.length) return;
+        // Each page load starts on the clip after the one the previous load started on,
+        // so a refresh shows the other video first. Random start if storage is blocked.
+        var KEY = 'planeStartIdx', n = vids.length, startIdx;
+        try {
+            var last = parseInt(window.localStorage.getItem(KEY), 10);
+            startIdx = isNaN(last) ? Math.floor(Math.random() * n) : (last + 1) % n;
+            window.localStorage.setItem(KEY, String(startIdx));
+        } catch (e) { startIdx = Math.floor(Math.random() * n); }
+        var order = vids.slice(startIdx).concat(vids.slice(0, startIdx));
+        var cur = 0;
+        function preloadNext() {
+            var nxt = order[(cur + 1) % order.length];
+            if (nxt.preload !== 'auto') { nxt.preload = 'auto'; try { nxt.load(); } catch (e) {} }
+        }
+        function show(i) {
+            order.forEach(function(v, j){
+                if (j !== i) { try { v.pause(); } catch (e) {} v.style.display = 'none'; }
+            });
+            var v = order[i];
+            if (v.preload !== 'auto') v.preload = 'auto';
+            v.style.display = '';
+            try { v.currentTime = 0; } catch (e) {}
+            var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+            preloadNext();
+        }
+        order.forEach(function(v, j){
+            v.addEventListener('ended', function(){ cur = (j + 1) % order.length; show(cur); });
+        });
+        show(cur);
     })();
     (function() {
-        // Superyacht: single looping clip (122m Lürssen Kismet, 2024). Streams progressively
+        // Superyacht: single looping clip (Lürssen Iconic Whisper, formerly Kismet). Streams progressively
         // (faststart), with a poster frame shown until playback begins.
         var y = document.getElementById('yachtVid1');
         if (!y) return;
