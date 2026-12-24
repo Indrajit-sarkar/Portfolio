@@ -361,10 +361,10 @@
                     </button>
                     <div class="car-loading" id="carLoading" role="status" aria-live="polite" hidden></div>
                     <div class="car-nav">
-                        <span class="car-name" id="carName">Lamborghini Aventador</span>
+                        <span class="car-name" id="carName">Mercedes-AMG G63</span>
                         <div class="car-dots" id="carDots" role="tablist" aria-label="Select car">
-                            <button data-idx="0" aria-label="Mercedes-AMG G63"></button>
-                            <button class="is-active" data-idx="1" aria-label="Lamborghini Aventador"></button>
+                            <button class="is-active" data-idx="0" aria-label="Mercedes-AMG G63"></button>
+                            <button data-idx="1" aria-label="Lamborghini Aventador"></button>
                             <button data-idx="2" aria-label="Bentley Flying Spur Mulliner"></button>
                             <button data-idx="3" aria-label="Ducati Panigale V4 S"></button>
                             <button data-idx="4" aria-label="Kawasaki Ninja H2"></button>
@@ -1272,7 +1272,7 @@
                     setLoading('Couldn’t load this model — tap the dot to retry');
                 });
             }
-            loadCar(1); // open on the lightest car for the fastest first load
+            loadCar(0); // open on the first car in the list
 
             car.rotation.y = 0.6;
 
