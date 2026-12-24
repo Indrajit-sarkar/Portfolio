@@ -687,7 +687,7 @@
     'h-lens':       { act: 'photo', still: true, lines: ['Say cheese! 📸', 'Hold still, this is a good angle 📸'] },
     'h-arcade':     { act: 'game', still: true, lines: ['Just one more level 🎮', 'Boss fight! Do not disturb 🎮'] },
     'h-runway':     { act: 'spot', still: true, lines: ['Is that a Gulfstream?! ✈️', 'Plane spotted! ✈️', 'Hey, that\'s an Airbus H160! 🚁'] },
-    'h-marina':     { hat: 'captain', act: 'salute', lines: ['Aye aye, captain! ⚓', 'Permission to come aboard? 🛥️', 'Is that La Datcha?! 🛥️'] },
+    'h-marina':     { hat: 'captain', act: 'salute', lines: ['Aye aye, captain! ⚓', 'Permission to come aboard? 🛥️', 'Is that a Damen SeaXplorer 58 Pink Shadow?! 🛥️'] },
     music:          { hat: 'phones', act: 'music', lines: ["This one's a banger 🎧", 'Turn it up! 🎶'] }
   };
   var HOBBY_KEYS = { garage: 'h-garage', lens: 'h-lens', arcade: 'h-arcade', runway: 'h-runway', marina: 'h-marina' };
