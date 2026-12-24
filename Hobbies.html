@@ -367,7 +367,8 @@
                             <button class="is-active" data-idx="1" aria-label="Lamborghini Aventador"></button>
                             <button data-idx="2" aria-label="Bentley Flying Spur Mulliner"></button>
                             <button data-idx="3" aria-label="Ducati Panigale V4 S"></button>
-                            <button data-idx="4" aria-label="Suzuki Hayabusa"></button>
+                            <button data-idx="4" aria-label="Kawasaki Ninja H2"></button>
+                            <button data-idx="5" aria-label="Honda CBR1000RR-R Fireblade SP"></button>
                         </div>
                     </div>
                 </div>
@@ -488,10 +489,10 @@
                 </div>
                 <div class="hobby-media" style="aspect-ratio: auto; overflow: hidden; background: #000;">
                     <video id="yachtVid1" style="width: 100%; height: 100%; object-fit: contain;"
-                        src="assets/opt/superyacht-iconic-whisper.mp4"
-                        poster="assets/opt/superyacht-iconic-whisper-poster.jpg"
+                        src="assets/opt/superyacht-ahpo-v2.mp4"
+                        poster="assets/opt/superyacht-ahpo-v2-poster.jpg"
                         muted playsinline loop preload="metadata"
-                        aria-label="Superyacht footage (95m Lürssen Iconic Whisper, formerly Kismet)"></video>
+                        aria-label="Superyacht footage (Lürssen AHPO)"></video>
                 </div>
             </section>
         </div>
@@ -534,7 +535,7 @@
         show(cur);
     })();
     (function() {
-        // Superyacht: single looping clip (Lürssen Iconic Whisper, formerly Kismet). Streams progressively
+        // Superyacht: single looping clip (Lürssen AHPO). Streams progressively
         // (faststart), with a poster frame shown until playback begins.
         var y = document.getElementById('yachtVid1');
         if (!y) return;
@@ -1079,7 +1080,7 @@
         });
     </script>
 
-    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Lamborghini Aventador, Bentley Flying Spur Mulliner, Ducati Panigale V4 S, Suzuki Hayabusa) ---------- -->
+    <!-- ---------- Self-hosted 3D vehicle carousel (Mercedes-AMG G63, Lamborghini Aventador, Bentley Flying Spur Mulliner, Ducati Panigale V4 S, Kawasaki Ninja H2, Honda CBR1000RR-R Fireblade SP) ---------- -->
     <script type="importmap">
     {
         "imports": {
@@ -1109,8 +1110,10 @@
               dataFile: 'assets/models/bentley-flying-spur-v3-data.js', glob: '__BENTLEYFSV3_GLB__' },
             { name: 'Ducati Panigale V4 S', bin: 'assets/models/ducati-panigale-v4-v3.glb',
               dataFile: 'assets/models/ducati-panigale-v4-v3-data.js', glob: '__DUCATIV4V3_GLB__', size: 0.55 },
-            { name: 'Suzuki Hayabusa', bin: 'assets/models/suzuki-hayabusa-v3.glb',
-              dataFile: 'assets/models/suzuki-hayabusa-v3-data.js', glob: '__HAYABUSA3_GLB__', size: 0.55 },
+            { name: 'Kawasaki Ninja H2', bin: 'assets/models/kawasaki-ninja-h2-v3.glb',
+              dataFile: 'assets/models/kawasaki-ninja-h2-v3-data.js', glob: '__NINJAH2V3_GLB__', size: 0.55 },
+            { name: 'Honda CBR1000RR-R Fireblade SP', bin: 'assets/models/honda-cbr1000rr-r-hrc-v2.glb',
+              dataFile: 'assets/models/honda-cbr1000rr-r-hrc-v2-data.js', glob: '__HONDAHRC2_GLB__', size: 0.55 },
         ];
 
         const io = new IntersectionObserver((entries) => {
